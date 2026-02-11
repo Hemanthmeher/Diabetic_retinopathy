@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - DR Detection</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-lg-10">
+                <div class="auth-container">
+                    <div class="row g-0">
+                        <!-- Left Side - Branding -->
+                        <div class="col-lg-6 d-none d-lg-block">
+                            <div class="auth-brand-side">
+                                <div class="brand-content">
+                                    <a href="/" class="d-flex align-items-center mb-4 text-white text-decoration-none">
+                                        <i class="bi bi-eye-fill me-2 fs-3"></i>
+                                        <span class="fw-bold fs-4">DR Detection</span>
+                                    </a>
+                                    <h2 class="fw-bold mb-3">Start Your Journey</h2>
+                                    <p class="text-white-50 mb-4">
+                                        Create your account and get access to advanced AI-powered 
+                                        diabetic retinopathy screening.
+                                    </p>
+                                    
+                                    <!-- Benefits List -->
+                                    <div class="feature-list">
+                                        <div class="feature-item">
+                                            <div class="feature-icon-small">
+                                                <i class="bi bi-check-circle-fill"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Free Account</h6>
+                                                <p class="small text-white-50 mb-0">No credit card required</p>
+                                            </div>
+                                        </div>
+                                        <div class="feature-item">
+                                            <div class="feature-icon-small">
+                                                <i class="bi bi-clock-history"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Instant Access</h6>
+                                                <p class="small text-white-50 mb-0">Start screening immediately</p>
+                                            </div>
+                                        </div>
+                                        <div class="feature-item">
+                                            <div class="feature-icon-small">
+                                                <i class="bi bi-people"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Trusted by Thousands</h6>
+                                                <p class="small text-white-50 mb-0">Join our community</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Trust Badges -->
+                                    <div class="mt-5 pt-4 border-top border-white-subtle">
+                                        <div class="d-flex gap-4">
+                                            <div class="trust-badge">
+                                                <i class="bi bi-shield-fill-check"></i>
+                                                <span class="small">HIPAA<br>Compliant</span>
+                                            </div>
+                                            <div class="trust-badge">
+                                                <i class="bi bi-lock-fill"></i>
+                                                <span class="small">SSL<br>Encrypted</span>
+                                            </div>
+                                            <div class="trust-badge">
+                                                <i class="bi bi-award-fill"></i>
+                                                <span class="small">FDA<br>Approved</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side - Register Form -->
+                        <div class="col-lg-6">
+                            <div class="auth-form-side">
+                                <!-- Mobile Logo -->
+                                <div class="d-lg-none text-center mb-4">
+                                    <a href="/" class="d-inline-flex align-items-center text-dark text-decoration-none">
+                                        <i class="bi bi-eye-fill me-2 fs-3 text-primary"></i>
+                                        <span class="fw-bold fs-4">DR Detection</span>
+                                    </a>
+                                </div>
+
+                                <div class="text-center mb-4">
+                                    <h3 class="fw-bold mb-2">Create Your Account</h3>
+                                    <p class="text-muted">Fill in your details to get started</p>
+                                </div>
+
+                                {% if pred %}
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="bi bi-check-circle me-2"></i>{{ pred }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                                {% endif %}
+
+                                <form action="/afterreg" method="post">
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            <i class="bi bi-person me-1"></i>Full Name
+                                        </label>
+                                        <input type="text" 
+                                               class="form-control form-control-lg" 
+                                               name="name" 
+                                               placeholder="Enter your full name" 
+                                               required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            <i class="bi bi-envelope me-1"></i>Email Address
+                                        </label>
+                                        <input type="email" 
+                                               class="form-control form-control-lg" 
+                                               name="_id" 
+                                               placeholder="Enter your email" 
+                                               required>
+                                        <div class="form-text">We'll never share your email with anyone else.</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            <i class="bi bi-lock me-1"></i>Password
+                                        </label>
+                                        <div class="input-group">
+                                            <input type="password" 
+                                                   class="form-control form-control-lg" 
+                                                   name="psw" 
+                                                   id="password"
+                                                   placeholder="Create a strong password" 
+                                                   required>
+                                            <button class="btn btn-outline-secondary" 
+                                                    type="button" 
+                                                    onclick="togglePassword()">
+                                                <i class="bi bi-eye" id="toggleIcon"></i>
+                                            </button>
+                                        </div>
+                                        <div class="form-text">Use 8 or more characters with a mix of letters and numbers.</div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="terms" required>
+                                            <label class="form-check-label small" for="terms">
+                                                I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> 
+                                                and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">
+                                        <i class="bi bi-person-plus me-2"></i>Create Account
+                                    </button>
+
+                                    <div class="text-center">
+                                        <p class="text-muted mb-0">
+                                            Already have an account? 
+                                            <a href="/login" class="text-decoration-none fw-semibold">
+                                                Sign In
+                                            </a>
+                                        </p>
+                                    </div>
+                                </form>
+
+                                <!-- Divider -->
+                                <div class="divider my-4">
+                                    <span>or</span>
+                                </div>
+
+                                <!-- Social Register -->
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-secondary btn-lg">
+                                        <i class="bi bi-google me-2"></i>Sign up with Google
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('bi-eye');
+                toggleIcon.classList.add('bi-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('bi-eye-slash');
+                toggleIcon.classList.add('bi-eye');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetic Retinopathy Detection - AI-Powered Diagnosis</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="bi bi-eye-fill me-2 fs-4"></i>
+                <span class="fw-bold">DR Detection</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">
+                            <i class="bi bi-house-door me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">
+                            <i class="bi bi-info-circle me-1"></i>About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-register" href="/register">
+                            <i class="bi bi-person-plus me-1"></i>Register
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-content">
+                        <span class="badge bg-primary-subtle text-primary mb-3">
+                            <i class="bi bi-stars me-1"></i>AI-Powered Detection
+                        </span>
+                        <h1 class="display-3 fw-bold mb-4">
+                            Early Detection of<br>
+                            <span class="gradient-text">Diabetic Retinopathy</span>
+                        </h1>
+                        <p class="lead mb-4 text-muted">
+                            Harness the power of deep learning to classify diabetic retinopathy stages 
+                            quickly and accurately. Early detection saves vision.
+                        </p>
+                        <div class="d-flex gap-3">
+                            <a href="/register" class="btn btn-primary btn-lg">
+                                <i class="bi bi-rocket-takeoff me-2"></i>Get Started
+                            </a>
+                            <a href="#about" class="btn btn-outline-primary btn-lg">
+                                <i class="bi bi-play-circle me-2"></i>Learn More
+                            </a>
+                        </div>
+                        
+                        <!-- Stats -->
+                        <div class="row mt-5 g-4">
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h3 class="fw-bold text-primary mb-0">98%</h3>
+                                    <p class="small text-muted mb-0">Accuracy</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h3 class="fw-bold text-primary mb-0">5</h3>
+                                    <p class="small text-muted mb-0">DR Stages</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h3 class="fw-bold text-primary mb-0">&lt;5s</h3>
+                                    <p class="small text-muted mb-0">Detection</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="hero-image-container">
+                        <div class="floating-card card-1">
+                            <i class="bi bi-shield-check text-success"></i>
+                            <span>HIPAA Compliant</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="bi bi-lightning-charge text-warning"></i>
+                            <span>Instant Results</span>
+                        </div>
+                        <img src="{{ url_for('static', filename='images/eye.jpeg') }}" 
+                             alt="Retina Scan" class="img-fluid hero-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="about">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary-subtle text-primary mb-3">How It Works</span>
+                <h2 class="display-5 fw-bold mb-3">Advanced Deep Learning Technology</h2>
+                <p class="lead text-muted">Our system uses state-of-the-art transfer learning with Xception architecture</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Problem Card -->
+                <div class="col-lg-6">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon problem-icon">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">The Problem</h3>
+                        <p class="text-muted mb-4">
+                            Diabetic Retinopathy (DR) is a serious diabetes complication that affects the blood 
+                            vessels in the retina. It's one of the leading causes of blindness worldwide, affecting 
+                            millions of people each year.
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-danger me-2"></i>
+                                Leading cause of vision loss in diabetics
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-danger me-2"></i>
+                                Often asymptomatic in early stages
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-danger me-2"></i>
+                                Requires regular screening for prevention
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Solution Card -->
+                <div class="col-lg-6">
+                    <div class="feature-card h-100 solution-card">
+                        <div class="feature-icon solution-icon">
+                            <i class="bi bi-lightbulb-fill"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Our Solution</h3>
+                        <p class="text-muted mb-4">
+                            We leverage Transfer Learning with the Xception deep learning model to automatically 
+                            classify DR stages from retinal images, enabling early detection and timely intervention.
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Automated stage classification (0-4)
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Fast and accurate results
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Accessible healthcare screening
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DR Stages -->
+            <div class="mt-5">
+                <h3 class="text-center fw-bold mb-4">Diabetic Retinopathy Stages</h3>
+                <div class="row g-3">
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <div class="stage-card">
+                            <div class="stage-number">0</div>
+                            <p class="mb-0 small">No DR</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <div class="stage-card">
+                            <div class="stage-number">1</div>
+                            <p class="mb-0 small">Mild</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <div class="stage-card">
+                            <div class="stage-number">2</div>
+                            <p class="mb-0 small">Moderate</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <div class="stage-card">
+                            <div class="stage-number">3</div>
+                            <p class="mb-0 small">Severe</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <div class="stage-card">
+                            <div class="stage-number">4</div>
+                            <p class="mb-0 small">Proliferative</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h2 class="fw-bold mb-3">Ready to Start Your Screening?</h2>
+                        <p class="lead mb-0 text-muted">
+                            Join thousands of users who trust our AI-powered detection system
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                        <a href="/register" class="btn btn-light btn-lg">
+                            <i class="bi bi-arrow-right-circle me-2"></i>Get Started Free
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-eye-fill me-2 fs-4 text-primary"></i>
+                        <span class="fw-bold fs-5">DR Detection</span>
+                    </div>
+                    <p class="text-muted">
+                        Advanced AI-powered diabetic retinopathy detection for early intervention and better outcomes.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-6 mb-4 mb-lg-0">
+                    <h6 class="fw-bold mb-3">Product</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted">Features</a></li>
+                        <li><a href="#" class="text-muted">Pricing</a></li>
+                        <li><a href="#" class="text-muted">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6 mb-4 mb-lg-0">
+                    <h6 class="fw-bold mb-3">Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted">About</a></li>
+                        <li><a href="#" class="text-muted">Blog</a></li>
+                        <li><a href="#" class="text-muted">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3">Stay Updated</h6>
+                    <p class="text-muted small">Get the latest updates on DR detection technology</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                        <a href="https://www.linkedin.com/in/hemanthmeher/" class="social-link"><i class="bi bi-linkedin"></i></a>
+                       <a href="https://github.com/Hemanthmeher" class="social-link"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2024 DR Detection. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

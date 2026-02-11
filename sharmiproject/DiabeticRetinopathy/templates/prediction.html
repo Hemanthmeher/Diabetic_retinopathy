@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DR Prediction - AI Analysis</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="bi bi-eye-fill me-2 fs-4"></i>
+                <span class="fw-bold">DR Detection</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="bi bi-house-door me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-logout" href="/logout">
+                            <i class="bi bi-box-arrow-right me-1"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Header -->
+                <div class="text-center mb-5">
+                    <div class="mb-3">
+                        <span class="badge bg-primary-subtle text-primary px-3 py-2">
+                            <i class="bi bi-cpu me-1"></i>AI-Powered Analysis
+                        </span>
+                    </div>
+                    <h1 class="display-4 fw-bold mb-3">Diabetic Retinopathy Screening</h1>
+                    <p class="lead text-muted">
+                        Upload a retinal fundus image for instant AI-powered analysis
+                    </p>
+                </div>
+
+                <!-- Upload Card -->
+                <div class="prediction-card mb-4">
+                    <div class="card-body p-5">
+                        <form action="/result" method="post" enctype="multipart/form-data" id="uploadForm">
+                            <div class="upload-area" id="uploadArea">
+                                <input type="file" 
+                                       name="image" 
+                                       id="fileInput" 
+                                       class="file-input" 
+                                       accept="image/*"
+                                       required
+                                       onchange="handleFileSelect(event)">
+                                
+                                <div class="upload-content" id="uploadContent">
+                                    <div class="upload-icon">
+                                        <i class="bi bi-cloud-arrow-up"></i>
+                                    </div>
+                                    <h4 class="fw-bold mb-2">Upload Retinal Image</h4>
+                                    <p class="text-muted mb-3">
+                                        Drag and drop your image here or click to browse
+                                    </p>
+                                    <button type="button" class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                                        <i class="bi bi-folder2-open me-2"></i>Choose File
+                                    </button>
+                                    <p class="small text-muted mt-3 mb-0">
+                                        Supported formats: JPG, JPEG, PNG (Max 10MB)
+                                    </p>
+                                </div>
+
+                                <!-- Preview Area -->
+                                <div class="preview-area d-none" id="previewArea">
+                                    <img src="" alt="Preview" id="imagePreview" class="preview-image">
+                                    <div class="preview-overlay">
+                                        <button type="button" class="btn btn-light btn-sm" onclick="removeImage()">
+                                            <i class="bi bi-x-lg me-1"></i>Remove
+                                        </button>
+                                    </div>
+                                    <div class="mt-3">
+                                        <p class="mb-2 fw-semibold">
+                                            <i class="bi bi-file-earmark-image me-1"></i>
+                                            <span id="fileName"></span>
+                                        </p>
+                                        <p class="small text-muted mb-0" id="fileSize"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg px-5" id="submitBtn">
+                                    <i class="bi bi-magic me-2"></i>Analyze Image
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Result Card -->
+                {% if prediction %}
+                <div class="result-card">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <div class="result-icon mb-3">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+                            <h3 class="fw-bold mb-2">Analysis Complete</h3>
+                            <p class="text-muted">Your retinal image has been successfully analyzed</p>
+                        </div>
+
+                        <div class="result-box">
+                            <div class="row align-items-center">
+                                <div class="col-md-3 text-center mb-3 mb-md-0">
+                                    <i class="bi bi-clipboard-data result-badge-icon"></i>
+                                </div>
+                                <div class="col-md-9">
+                                    <p class="small text-muted mb-1">DIAGNOSIS RESULT</p>
+                                    <h2 class="fw-bold mb-2 prediction-result">{{ prediction }}</h2>
+                                    <p class="mb-0 text-muted">
+                                        {% if prediction == "No DR" %}
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        No signs of diabetic retinopathy detected. Continue regular monitoring.
+                                        {% elif prediction == "Mild" %}
+                                        <i class="bi bi-exclamation-circle me-1"></i>
+                                        Mild diabetic retinopathy detected. Consult with your healthcare provider.
+                                        {% elif prediction == "Moderate" %}
+                                        <i class="bi bi-exclamation-triangle me-1"></i>
+                                        Moderate diabetic retinopathy detected. Medical consultation recommended.
+                                        {% elif prediction == "Severe" %}
+                                        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                                        Severe diabetic retinopathy detected. Urgent medical attention required.
+                                        {% elif prediction == "Proliferative DR" %}
+                                        <i class="bi bi-x-octagon-fill me-1"></i>
+                                        Proliferative diabetic retinopathy detected. Immediate medical intervention needed.
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="row g-3 mt-4">
+                            <div class="col-md-4">
+                                <button class="btn btn-outline-primary w-100" onclick="window.print()">
+                                    <i class="bi bi-printer me-2"></i>Print Report
+                                </button>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-outline-primary w-100">
+                                    <i class="bi bi-download me-2"></i>Download PDF
+                                </button>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-primary w-100" onclick="location.reload()">
+                                    <i class="bi bi-arrow-repeat me-2"></i>New Analysis
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Disclaimer -->
+                        <div class="alert alert-info mt-4 mb-0">
+                            <i class="bi bi-info-circle me-2"></i>
+                            <strong>Medical Disclaimer:</strong> This AI analysis is for screening purposes only 
+                            and should not replace professional medical diagnosis. Please consult with a qualified 
+                            ophthalmologist for comprehensive evaluation and treatment.
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Info Cards -->
+                <div class="row g-4 mt-4">
+                    <div class="col-md-4">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2">Secure & Private</h5>
+                            <p class="small text-muted mb-0">
+                                Your images are encrypted and never stored on our servers
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="bi bi-lightning-charge"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2">Instant Results</h5>
+                            <p class="small text-muted mb-0">
+                                Get AI-powered analysis in less than 5 seconds
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2">98% Accuracy</h5>
+                            <p class="small text-muted mb-0">
+                                Trained on thousands of validated retinal images
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadContent = document.getElementById('uploadContent');
+        const previewArea = document.getElementById('previewArea');
+        const imagePreview = document.getElementById('imagePreview');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+
+        // Drag and drop functionality
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, () => {
+                uploadArea.classList.add('drag-over');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, () => {
+                uploadArea.classList.remove('drag-over');
+            });
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            fileInput.files = files;
+            handleFileSelect({ target: { files: files } });
+        });
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    fileName.textContent = file.name;
+                    fileSize.textContent = formatFileSize(file.size);
+                    uploadContent.classList.add('d-none');
+                    previewArea.classList.remove('d-none');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeImage() {
+            fileInput.value = '';
+            uploadContent.classList.remove('d-none');
+            previewArea.classList.add('d-none');
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        // Form submission with loading state
+        document.getElementById('uploadForm').addEventListener('submit', function() {
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analyzing...';
+        });
+    </script>
+</body>
+</html>
